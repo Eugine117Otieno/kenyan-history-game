@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Results - HistoQuest Kenya</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">🇰🇪 HistoQuest Kenya</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="history.html">History</a>
+        <a href="game.html">Play Again</a>
+    </nav>
+</header>
+
+<main class="results-container">
+
+    <div class="results-card">
+        <div class="trophy">🏆</div>
+        <h1>Quiz Completed!</h1>
+        <p id="message">Well done for completing the quiz!</p>
+
+        <div class="final-score">
+            <span>Your Score</span>
+            <h2 id="final-score">0</h2>
+            <p>Points</p>
+        </div>
+
+        <div class="result-stats">
+            <div>
+                <h2 id="correct">0</h2>
+                <p>Correct</p>
+            </div>
+
+            <div>
+                <h2 id="wrong">0</h2>
+                <p>Wrong</p>
+            </div>
+
+            <div>
+                <h2 id="streak">0</h2>
+                <p>Best Streak</p>
+            </div>
+        </div>
+
+        <a href="game.html" class="btn">Play Again 🔄</a>
+        <a href="index.html" class="btn secondary">Home 🏠</a>
+    </div>
+
+</main>
+
+<script>
+    const score = Number(sessionStorage.getItem("historyScore")) || 0;
+    const correct = Number(sessionStorage.getItem("historyCorrect")) || 0;
+    const wrong = Number(sessionStorage.getItem("historyWrong")) || 0;
+    const streak = Number(sessionStorage.getItem("historyBestStreak")) || 0;
+
+    document.getElementById("final-score").textContent = score;
+    document.getElementById("correct").textContent = correct;
+    document.getElementById("wrong").textContent = wrong;
+    document.getElementById("streak").textContent = streak;
+
+    const message = document.getElementById("message");
+
+    if (correct === 10) {
+        message.textContent = "Amazing! You are a Kenyan history champion! 🇰🇪";
+    } else if (correct >= 7) {
+        message.textContent = "Excellent work! You know your Kenyan history!";
+    } else if (correct >= 4) {
+        message.textContent = "Good job! Keep learning about Kenya!";
+    } else {
+        message.textContent = "Keep practising! You will get better!";
+    }
+</script>
+
+</body>
+</html>
+    
